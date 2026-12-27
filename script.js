@@ -324,18 +324,32 @@ function initScrollTop() {
     });
 }
 
-// ===== CONTACT FORM =====
+// ===== CONTACT FORM (WHATSAPP) =====
 function initContactForm() {
     const form = document.getElementById("contactForm");
+    if (!form) return;
+
+    // TODO: Replace with your WhatsApp number in international format (digits only, no '+' or spaces), e.g. "919876543210"
+    const WHATSAPP_NUMBER = "91XXXXXXXXXX";
 
     form.addEventListener("submit", (e) => {
         e.preventDefault();
+
+        const name = form.querySelector("#name").value.trim();
+        const email = form.querySelector("#email").value.trim();
+        const phone = form.querySelector("#phone").value.trim();
+        const message = form.querySelector("#message").value.trim();
+
+        const formattedMessage = `Hi, I'm ${name}.\nEmail: ${email}\nPhone: ${phone}\n\nMessage:\n${message}`;
+        const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(formattedMessage)}`;
+
+        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 
         const btn = form.querySelector('button[type="submit"]');
         const originalHTML = btn.innerHTML;
 
         btn.innerHTML =
-            '<span style="display:flex;align-items:center;gap:8px;justify-content:center;">✓ Message Sent!</span>';
+            '<span style="display:flex;align-items:center;gap:8px;justify-content:center;">✓ Opening WhatsApp...</span>';
         btn.style.pointerEvents = "none";
 
         setTimeout(() => {
